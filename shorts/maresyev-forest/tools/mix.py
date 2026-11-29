@@ -158,7 +158,7 @@ def voice_chain(x):
     return compress(peak(hp(x, 70), 300, 1.0, -1.0), thr_db=-28.0, ratio=1.8, att=0.02, rel=0.25)
 
 
-REC_DIR = '/home/user/work/shorts-sfx'
+REC_DIR = os.environ.get('SHORTS_SFX_DIR', '/home/user/work/shorts-sfx')
 
 
 def rec(name, dur=None, **_):
