@@ -6,7 +6,7 @@
 
 | Выпуск | Сохранившиеся исходники | Дубли, реплики, voice.wav и words.json | Записи эффектов, MP4 и обложка |
 | --- | --- | --- | --- |
-| Зиганшин | [ziganshin-barge](ziganshin-barge/) | Не найдены | Не найдены. Ожидаются `out/49-dnei-v-okeane.mp4` и `out/49-dnei-v-okeane-cover.jpg` |
+| Зиганшин | [ziganshin-barge](ziganshin-barge/) | Переданы восемь реплик Amid Hasan, `voice.wav` для монтажа и [таймкоды слов](ziganshin-barge/voice/words.json) | Не найдены. Ожидаются `out/49-dnei-v-okeane.mp4` и `out/49-dnei-v-okeane-cover.jpg` |
 | «Челюскин» | [chelyuskin-ice](chelyuskin-ice/) | Не найдены | Не найдены. Ожидаются `out/chelyuskin-104-na-ldine.mp4` и `out/chelyuskin-104-na-ldine-cover.jpg` |
 | Карина | [karina-taiga](karina-taiga/) | Не найдены | Не найдены. Ожидаются `out/karina-12-dnei-v-taige.mp4` и `out/karina-12-dnei-v-taige-cover.jpg` |
 | Маресьев | [maresyev-forest](maresyev-forest/) | Не найдены | Не найдены. Ожидаются `out/18-dnei-po-lesu.mp4` и `out/18-dnei-po-lesu-cover.jpg` |
@@ -14,7 +14,22 @@
 
 Проверены локальные папки `E:/video`, включая `production` и «Архив облака», `E:/claude_video`, загрузки, рабочий стол и доступный scratchpad Claude. В scratchpad были промпты и копии кадров. Старый облачный путь `/home/user/work` в текущей среде недоступен. Оттуда нужны исходные дубли, `shorts-sfx/`, пять `*-build.sh` и файлы генерации проекта `scratchpad/gen/`, если их удастся восстановить. Для повторной сборки из уже существующего кода достаточно шагов ниже. Списки имён записей эффектов есть в README каждого выпуска и в его монтажных подсказках.
 
-Зиганшина проверили первым. Официальный запрос к голосу Amid Hasan вернул HTTP 302 на `geo-restriction.elevenlabs.io`. Аудио не создано. Действительных таймкодов для передачи нет. `tools/fake_words.mjs` из исходного проекта умеет делать только оценки для черновиков.
+## Озвучка Зиганшина от 30 ноября
+
+Полный сценарий с ударениями переозвучен через API ElevenLabs сохранённым голосом **Amid Hasan (taiga)**, модель **Eleven Multilingual v2**. В архиве лежат восемь исходных MP3 в `takes/`, `voice.wav` (монтажный WAV, моно, 48 кГц, ускорение 1,12×) и `words.json` (таймкоды, полученные при синтезе и пересчитанные для монтажного WAV).
+
+[Скачать архив озвучки Зиганшина](https://github.com/v85080272-blip/video/releases/download/history-real-ziganshin-voice-2026-11-30/history-real-ziganshin-voice.zip)
+
+В облачной сессии из корня репозитория:
+
+```sh
+mkdir -p shorts/ziganshin-barge/build
+curl -fL -o /tmp/history-real-ziganshin-voice.zip https://github.com/v85080272-blip/video/releases/download/history-real-ziganshin-voice-2026-11-30/history-real-ziganshin-voice.zip
+unzip -j /tmp/history-real-ziganshin-voice.zip voice.wav -d shorts/ziganshin-barge/build
+cp shorts/ziganshin-barge/voice/words.json shorts/ziganshin-barge/build/words.json
+npm --prefix shorts/ziganshin-barge install --no-audit --no-fund
+python3 shorts/tools/handoff_26_11.py render ziganshin-barge
+```
 
 ## Повторная сборка в облаке
 
@@ -30,4 +45,4 @@ python3 shorts/tools/handoff_26_11.py render ziganshin-barge
 
 Если сохранились настоящие `voice.wav` и соответствующий ему `words.json`, положите оба в `build/` нужного выпуска и запустите только `render`. Команда без `--sfx-dir` соберёт версию с рассказчиком. Для сборки с восстановленными MP3 эффектов установите `numpy`, `scipy`, `soundfile` и передайте `render` путь `--sfx-dir /path/to/shorts-sfx`. Будут использованы существующие `tools/music.py` и `tools/mix.py`.
 
-У этой передачи нет вложений LFS или GitHub Release. Локальный клиент LFS установлен, а правил LFS в ветке на момент проверки не найдено. Git содержит документацию и код. Папки `build/` и `out/` служат для локальных результатов, а готовые медиа следует передать отдельными архивами при их появлении.
+Архив озвучки Зиганшина прикреплён к GitHub Release. Папки `build/` и `out/` служат для локальных результатов. Для остальных выпусков переданы документация и код.
